@@ -1,0 +1,53 @@
+# ──────────────────────────────────────────────────────────
+# Emotion AI — .gitignore
+# ──────────────────────────────────────────────────────────
+
+# ── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Virtual Environments ────────────────────────────────
+.venv/
+.venv312/
+venv/
+env/
+
+# ── Environment Variables ───────────────────────────────
+.env
+
+# ── Logs ────────────────────────────────────────────────
+emotion_ai/logs/*.log
+emotion_ai/logs/*.log.*
+
+# ── Models (large binary files) ─────────────────────────
+emotion_ai/models/*.h5
+emotion_ai/models/*.pb
+emotion_ai/models/*.tflite
+emotion_ai/models/*.onnx
+
+# ── Data ────────────────────────────────────────────────
+emotion_ai/data/
+
+# ── IDE / Editor ────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Docker ──────────────────────────────────────────────
+docker-compose.override.yml
+
+# ── Jupyter ─────────────────────────────────────────────
+.ipynb_checkpoints/

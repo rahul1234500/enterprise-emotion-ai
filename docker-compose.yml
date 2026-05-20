@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: ./emotion_ai
+      dockerfile: Dockerfile
+    container_name: emotion_ai_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./emotion_ai/data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ./emotion_ai
+      dockerfile: Dockerfile
+    container_name: emotion_ai_dashboard
+    ports:
+      - "8501:8501"
+    command: ["streamlit", "run", "ui/dashboard.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: emotion_ai_prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    depends_on:
+      - api
+    restart: unless-stopped
